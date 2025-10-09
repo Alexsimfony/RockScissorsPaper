@@ -1,60 +1,106 @@
 
 
-function getComputerChoice () {
+    function getComputerChoice () {
     let random = ["rock", "paper", "scissors"];
     let randomNumber = Math.floor(Math.random()*3);
     return random[randomNumber];
+    }
+
+    const choice = document.querySelector("#choice");
+    choice.style.width = "300px";
+    choice.style.color = "black";
+    choice.style.border = "2px solid black";
+    choice.style.marginTop = "20px";
+    choice.style.padding = "10px";
+
+    const score = document.querySelector("#score");
+    score.style.width = "300px";
+    score.style.color = "black";
+    score.style.border = "2px solid black";
+    score.style.marginTop = "20px";
+    score.style.padding = "10px";
+
+    const buttons = document.querySelectorAll("button");
+    buttons.forEach(button => {
+    button.style.width = "90px";
+    button.style.padding = "10px 12px";
+    button.style.margin = "10px";
+    button.style.fontSize = "16px";
+    button.style.borderRadius = "8px";
+    button.style.border = "2px solid black";
+    button.style.cursor = "pointer";
+    button.style.textAlign = "center"; 
     
-}
 
-function getHumanChoice () {
-  let choice =  prompt(`Enter "paper","rock" or "scissors"` ).toLowerCase();
 
-  if (choice === "paper" || choice === "rock" || choice === "scissors") {
-    return choice
-    } else { alert("❌ Error! You must enter only rock, paper, or scissors.");
-    return getHumanChoice();
-  }
-}
+    }
+    );
 
-    
     let humanScore = 0;
     let computerScore = 0;
 
+    let humanSelection = "";
+    let computerSelection =  getComputerChoice ();
 
-function playGame () {
-
-    const humanSelection = getHumanChoice();
-    const computerSelection = getComputerChoice();
-
-    console.log(`You chose: ${humanSelection}`);
-    console.log(`Computer chose: ${computerSelection}`);
+    function playGame() {
     
-
     if (computerSelection === "paper" && humanSelection === "rock" || computerSelection === "rock" && humanSelection === "scissors" || computerSelection === "scissors" && humanSelection ===  "paper") {
-        computerScore ++; console.log(`Computer winnig: ${computerScore} : ${humanScore}`);
-    } else if (computerSelection === humanSelection) {
-    console.log("🤝 It's a tie!");
+        computerScore ++; score.textContent = `Computer winnig: ${computerScore} : ${humanScore}`;
+    } else if (
+        computerSelection === humanSelection) { score.textContent = "🤝 It's a tie!";
     }
-    else { humanScore++; console.log(`You winnig: ${humanScore} : ${computerScore}`)};
+    else { humanScore++; score.textContent = `You winnig: ${humanScore} : ${computerScore}`};
 
     if (humanScore === 5) {
-        console.log("Game over. You WIN!!!");
+    score.textContent = "Game over. You WIN!!!";
+    rock.disabled = true;
+    paper.disabled = true;
+    scissors.disabled = true;
+    } else if (computerScore === 5) {
+    score.textContent = "Game over! Computer WIN!!!";
+    rock.disabled = true;
+    paper.disabled = true;
+    scissors.disabled = true;
     }
-    else if (computerScore === 5) {
-        console.log(" Game over! Computer WIN!!!");
-    }
-    else {
-        playGame();
+
 
     }
+
+
+    const rock = document.querySelector("#rock");
+    rock.onclick = () => {
+    computerSelection =  getComputerChoice ();
+    humanSelection = "rock";
+    choice.textContent = `Your: rock | Computer: ${computerSelection}`;
+    playGame();
+
+    }
+
+    const paper = document.querySelector("#paper");
+    paper.onclick = () => {
+    computerSelection =  getComputerChoice ();
+    humanSelection = "paper";
+    choice.textContent = `Your: paper | Computer: ${computerSelection}`;
+    playGame();
+
+    }
+
+
+    const scissors = document.querySelector("#scissors");
+    scissors.onclick = () => {
+    computerSelection =  getComputerChoice ();
+    humanSelection = "scissors";
+    choice.textContent = `Your: scissors | Computer: ${computerSelection}`;
+    playGame();
+
+    }
+
     
-}
-
-playGame();
-
-
   
+
+
+    
+
 
 
 
